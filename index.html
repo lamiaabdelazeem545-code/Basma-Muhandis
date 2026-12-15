@@ -4,462 +4,877 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بصمة مهندس — جامعة أفريقيا العالمية</title>
-  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='36' fill='none' stroke='%23c89b6e' stroke-width='7' stroke-dasharray='12 8'/%3E%3Cpath d='M64 28 L88 92 M64 28 L40 92 M46 72 H82' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='64' cy='28' r='6' fill='%23c89b6e'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='36' fill='none' stroke='%23c89b6e' stroke-width='7' stroke-dasharray='12 8'/%3E%3Cpath d='M64 28 L88 92 M64 28 L40 92 M46 72 H82' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='64' cy='28' r='6' fill='%23c89b6e'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --danger: #ef4444;
-      --warn: #f59e0b;
       --border: #334155;
+      --primary: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      margin: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 48px;
+      line-height: 1.65;
+      padding: 12px;
     }
+    .container { max-width: 820px; margin: 0 auto; }
 
     header {
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      padding: 14px 16px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
     }
+    header h1 { margin: 0 0 4px; color: var(--primary); font-size: 1.45rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
-    .header-inner {
-      max-width: 920px;
-      margin: 0 auto;
+    .quick-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand h1 { font-size: 1.15rem; color: var(--accent); }
-    .brand small { display: block; color: var(--muted); font-size: 0.78rem; }
-
-    nav {
-      display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-top: 12px;
     }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #082f49; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-amber { background: var(--amber); color: #451a03; }
+    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn:active { transform: scale(0.98); }
 
+    .alert-box {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #0284c7;
+      background: rgba(2, 132, 199, 0.14);
+      font-size: 0.88rem;
+    }
+    .alert-box.warn {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .alert-box.error {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
+    }
+    .alert-box.success {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.15);
+    }
+    .alert-title { font-weight: 800; display: block; margin-bottom: 4px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    .info-card h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--primary); }
+    .info-card ul { margin: 0; padding-right: 18px; color: #e2e8f0; }
+    .info-card li { margin-bottom: 4px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
     .tab-btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
+      border-radius: 12px;
+      padding: 10px 8px;
       font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #082f49;
+      border-color: var(--primary);
     }
 
-    main {
-      max-width: 920px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card {
+    .panel {
+      display: none;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
-      margin-bottom: 16px;
     }
+    .panel.active { display: block; }
+    .panel h2 { margin-top: 0; font-size: 1.15rem; }
 
-    .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 10px;
-      color: var(--accent);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
     input, select, textarea {
       width: 100%;
-      background: var(--bg);
+      background: #0f172a;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.92rem;
-      font-family: inherit;
     }
+    textarea { min-height: 92px; resize: vertical; }
 
-    input[readonly] {
-      background: var(--card-2);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    textarea { min-height: 110px; resize: vertical; }
-
-    .btn {
-      background: var(--accent);
-      color: #082f49;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: 0.2s;
-    }
-
-    .btn:hover { opacity: 0.92; }
-    .btn.green { background: var(--accent-2); color: #052e16; }
-    .btn.danger { background: var(--danger); color: #fff; }
-    .btn.warn { background: var(--warn); color: #1c1917; }
-    .btn.ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-
-    .post-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .post-meta {
+    .rooms-grid {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .room-pill {
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      color: #fff;
+      opacity: 0.82;
+    }
+    .room-pill.active {
+      opacity: 1;
+      border-color: #fff;
+      transform: scale(1.03);
+    }
+
+    .post-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-right-width: 6px;
+      border-radius: 12px;
+      padding: 13px;
       margin-bottom: 10px;
     }
-
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
     .badge {
-      background: var(--card-2);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+      display: inline-block;
     }
-
-    .post-text { white-space: pre-wrap; margin-bottom: 12px; }
-
-    .post-img {
-      max-width: 100%;
-      max-height: 360px;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
+    .to-tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: inline-block;
     }
+    .post-body { margin: 4px 0 0; white-space: pre-line; font-size: 0.94rem; }
 
-    .proof-img {
-      max-width: 240px;
-      max-height: 180px;
-      border-radius: 10px;
-      display: block;
-      margin-top: 8px;
-      border: 1px solid var(--border);
+    .daily-quote {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid var(--amber);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
+    .daily-quote h3 { margin: 0 0 6px; color: var(--amber); font-size: 1rem; }
 
-    .status-msg {
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      display: none;
-    }
-
-    .status-msg.ok { display: block; background: rgba(34, 197, 94, 0.15); border: 1px solid var(--accent-2); color: #86efac; }
-    .status-msg.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
-
-    .req-row {
-      background: var(--card-2);
+    .admin-item {
+      background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
     }
-
-    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .proof-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div>
-          <h1>بصمة مهندس</h1>
-          <small>مساحة آمنة ومجهولة لطلاب هندسة جامعة أفريقيا العالمية</small>
-        </div>
+  <div class="container">
+    <header>
+      <h1>بصمة مهندس</h1>
+      <p>منصة طلاب كلية الهندسة — جامعة أفريقيا العالمية (غرف التخصصات، الساحة العامة، والأذكار والتحفيز)</p>
+      <div class="quick-bar">
+        <button class="btn btn-dark" type="button" onclick="copyAppLink()">
+          🔗 نسخ رابط المنصة
+        </button>
       </div>
-      <nav>
-        <button class="tab-btn active" data-tab="feed">المنشورات</button>
-        <button class="tab-btn" data-tab="publish">نشر بصمة</button>
-        <button class="tab-btn" data-tab="verify">توثيق طالب</button>
-        <button class="tab-btn" data-tab="admin">لوحة الإدارة</button>
-      </nav>
+    </header>
+
+    <!-- صندوق التحذيرات والرسائل التفاعلية الواضح في الأعلى -->
+    <div id="globalAlert" class="alert-box warn">
+      <span class="alert-title">⚠️ تحذيرات وسياسات المنصة (جامعة أفريقيا العالمية):</span>
+      <span id="globalAlertText">
+        • المنصة مخصصة لطلاب هندسة جامعة أفريقيا العالمية فقط، والتوثيق بالاسم وصورة البطاقة الجامعية إلزامي للمشاركة.<br>
+        • لا توجد صناديق رسائل خاصة؛ جميع المشاركات تظهر في الغرفة العامة أو غرف التخصصات بألوانها.<br>
+        • تطمين بخصوص الرسائل المجهولة: لا يتم كشف هوية مرسل الرسائل المجهولة للطلاب، والمنشورات المجهولة لا تُكشف هويتها للعامة.<br>
+        • عند وصول <strong>بلاغين (2)</strong> على رسالة أو التقاط <strong>فلتر الشتائم والألفاظ المسيئة</strong> تلقائياً، يتم حذف الرسالة وتطبيق <strong>حظر تلقائي لمدة شهر (30 يوماً)</strong>.
+      </span>
     </div>
-  </header>
 
-  <main>
-    <!-- المنشورات -->
-    <section id="feed" class="panel active">
-      <div class="card">
-        <div class="grid-2">
-          <div>
-            <label for="filterSpec">تصفية حسب التخصص</label>
-            <select id="filterSpec">
-              <option value="ALL">كل التخصصات</option>
-              <option value="هندسة كهربائية وإلكترونية">هندسة كهربائية وإلكترونية</option>
-              <option value="هندسة مدنية">هندسة مدنية</option>
-              <option value="هندسة معمارية">هندسة معمارية</option>
-              <option value="هندسة ميكانيكية">هندسة ميكانيكية</option>
-              <option value="هندسة حاسوب وبرمجيات">هندسة حاسوب وبرمجيات</option>
-              <option value="هندسة كيميائية">هندسة كيميائية</option>
-              <option value="هندسة نفط">هندسة نفط</option>
-              <option value="هندسة عامة / أخرى">هندسة عامة / أخرى</option>
-            </select>
-          </div>
-          <div>
-            <label for="studentCodeInput">رمز الطالب المعتمد (للنشر اليومي)</label>
-            <input id="studentCodeInput" type="text" placeholder="مثال: ENG-1042" />
-          </div>
-        </div>
+    <!-- قسمان منفصلان: التحذيرات التفصيلية + شرح كيف تعمل المنصة من جوه -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>🛡️ التحذيرات والقواعد الصارمة</h3>
+        <ul>
+          <li>يُمنع منعاً باتاً السب أو الشتم أو الإساءة أو نشر محتوى خارج عن الآداب الجامعية.</li>
+          <li>أي رسالة تتلقى <strong>بلاغين (2)</strong> أو يمسكها <strong>فلتر الشتائم التلقائي</strong> تُحذف فوراً ويُحظر صاحبها تلقائياً لمدة <strong>شهر كامل</strong>.</li>
+          <li>الالتزام بالاسم المعتمد وعدم انتحال هوية الآخرين.</li>
+        </ul>
       </div>
-      <div id="postsList">جاري تحميل البصمات...</div>
+      <div class="info-card">
+        <h3>🧭 نظام المنصة عامل كيف من جوه؟</h3>
+        <ul>
+          <li><strong>التوثيق:</strong> تسجل باسمك وتُرفق صورة البطاقة الجامعية/إثبات القيد لاستلام رمز الاعتماد.</li>
+          <li><strong>الغرف:</strong> تدخل <strong>الغرفة العامة</strong> لكل التخصصات أو <strong>غرفة تخصصك</strong> بلونه المميز، وترسل باسمك أو كمجهول.</li>
+          <li><strong>الأذكار والتحفيز:</strong> وقفة تحفيزية يومية + أدعية وتذكير بالامتحانات مع إمكانية إضافة محتوى.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- التبويبات -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('rooms', this)">🏛️ الغرف والتخصصات</button>
+      <button class="tab-btn" onclick="switchTab('send', this)">✍️ إرسال رسالة / بصمة</button>
+      <button class="tab-btn" onclick="switchTab('azkar', this)">🤲 الأذكار والتحفيز</button>
+      <button class="tab-btn" onclick="switchTab('verify', this)">🪪 توثيق طالب</button>
+      <button class="tab-btn" onclick="switchTab('admin', this)">🛡️ لوحة الإدارة</button>
+    </nav>
+
+    <!-- 1. الغرفة العامة وغرف التخصصات بألوانها -->
+    <section id="panel-rooms" class="panel active">
+      <h2>غرف التخصصات والغرفة العامة</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:-6px;">
+        اختاري الغرفة لعرض الرسائل بلون التخصص، أو اختاري <strong>الغرفة العامة</strong> لمشاهدة رسائل كل التخصصات.
+      </p>
+      <div id="roomsFilterBar" class="rooms-grid"></div>
+      <div id="postsList"></div>
     </section>
 
-    <!-- نشر بصمة -->
-    <section id="publish" class="panel">
-      <div class="card">
-        <h2>إضافة بصمة جديدة (باسم مستعار / مجهول)</h2>
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <div>
-            <label for="postSpec">التخصص الهندسي</label>
-            <select id="postSpec">
-              <option value="هندسة كهربائية وإلكترونية">هندسة كهربائية وإلكترونية</option>
-              <option value="هندسة مدنية">هندسة مدنية</option>
-              <option value="هندسة معمارية">هندسة معمارية</option>
-              <option value="هندسة ميكانيكية">هندسة ميكانيكية</option>
-              <option value="هندسة حاسوب وبرمجيات">هندسة حاسوب وبرمجيات</option>
-              <option value="هندسة كيميائية">هندسة كيميائية</option>
-              <option value="هندسة نفط">هندسة نفط</option>
-              <option value="هندسة عامة / أخرى">هندسة عامة / أخرى</option>
-            </select>
-          </div>
-          <div>
-            <label for="postAuthorCode">رمز الطالب المعتمد</label>
-            <input id="postAuthorCode" type="text" placeholder="أدخل رمزك المعتمد" />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 12px;">
-          <label for="postContent">محتوى البصمة (ملخص، تجربة، سؤال، أو ملاحظة)</label>
-          <textarea id="postContent" placeholder="اكتب بصمتك هنا بوضوح واحترام..."></textarea>
-        </div>
-
-        <div style="margin-bottom: 12px;">
-          <label for="postImage">إرفاق صورة توضيحية (اختياري — يتم ضغطها تلقائياً)</label>
-          <input id="postImage" type="file" accept="image/*" />
-        </div>
-
-        <button id="submitPostBtn" class="btn green">نشر البصمة</button>
-        <div id="postStatus" class="status-msg"></div>
+    <!-- 2. إرسال رسالة أو بصمة (بالاسم أو كمجهول) -->
+    <section id="panel-send" class="panel">
+      <h2>إرسال رسالة أو بصمة في الغرف</h2>
+      <div class="field">
+        <label>رمز الاعتماد (رمز الطالب المعتمد أو رمز الإدارة/النائب) *</label>
+        <input id="postCode" type="text" placeholder="مثال: ENG-1024 أو BASMA2026" />
       </div>
+      <div class="field">
+        <label>الغرفة المراد النشر فيها *</label>
+        <select id="postRoom"></select>
+      </div>
+      <div class="field">
+        <label>طريقة الإرسال *</label>
+        <select id="postIdentityMode">
+          <option value="named">إرسال بالاسم</option>
+          <option value="anon">إرسال كمجهول</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>توجيه الرسالة إلى شخص معين (اختياري)</label>
+        <input id="postTargetStudent" type="text" placeholder="مثال: إلى الطالب / الزميل فلان" />
+      </div>
+      <div class="field">
+        <label>نص الرسالة أو البصمة *</label>
+        <textarea id="postContent" placeholder="اكتب رسالتك أو بصمتك هنا..."></textarea>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="submitPost()">إرسال في الغرفة</button>
     </section>
 
-    <!-- توثيق طالب -->
-    <section id="verify" class="panel">
-      <div class="card">
-        <h2>طلب توثيق حساب طالب — جامعة أفريقيا العالمية</h2>
-        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px;">
-          المنصة مخصصة لطلاب جامعة أفريقيا العالمية فقط. يُشترط إرفاق صورة البطاقة الجامعية أو ما يثبت القيد الدراسي ليتم اعتمادك ومنحك رمز المشاركة.
-        </p>
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <div>
-            <label for="reqName">الاسم الثلاثي أو الكنية الدراسية *</label>
-            <input id="reqName" type="text" placeholder="مثال: مهندس مدني — مستوى رابع" />
-          </div>
-          <div>
-            <label for="reqUni">الجامعة / الكلية *</label>
-            <input id="reqUni" type="text" value="جامعة أفريقيا العالمية" readonly />
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <div>
-            <label for="reqSpec">التخصص *</label>
-            <select id="reqSpec">
-              <option value="هندسة كهربائية وإلكترونية">هندسة كهربائية وإلكترونية</option>
-              <option value="هندسة مدنية">هندسة مدنية</option>
-              <option value="هندسة معمارية">هندسة معمارية</option>
-              <option value="هندسة ميكانيكية">هندسة ميكانيكية</option>
-              <option value="هندسة حاسوب وبرمجيات">هندسة حاسوب وبرمجيات</option>
-              <option value="هندسة كيميائية">هندسة كيميائية</option>
-              <option value="هندسة نفط">هندسة نفط</option>
-              <option value="هندسة عامة / أخرى">هندسة عامة / أخرى</option>
-            </select>
-          </div>
-          <div>
-            <label for="reqContact">الرقم الجامعي أو وسيلة تواصل مختصرة (اختياري)</label>
-            <input id="reqContact" type="text" placeholder="اختياري" />
-          </div>
-        </div>
-        <div style="margin-bottom: 14px;">
-          <label for="reqProofImage">إرفاق صورة البطاقة الجامعية أو ما يثبت القيد (إجباري *) — يتم ضغطها تلقائياً</label>
-          <input id="reqProofImage" type="file" accept="image/*" required />
-        </div>
-        <button id="submitVerifyBtn" class="btn">إرسال طلب التوثيق</button>
-        <div id="verifyStatus" class="status-msg"></div>
+    <!-- 3. قسم الأدعية والأذكار والتذكير بالامتحانات والتحفيز اليومي -->
+    <section id="panel-azkar" class="panel">
+      <h2>الأذكار، التذكير بالامتحانات، والتحفيز اليومي</h2>
+
+      <div class="daily-quote">
+        <h3>✨ تحفيز ووقفة اليوم</h3>
+        <div id="dailyMotivationText"></div>
       </div>
+
+      <div style="background:#0f172a; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px;">
+        <strong style="display:block; margin-bottom:8px; color:var(--primary);">➕ إضافة دعاء، تذكير بامتحان، أو رسالة تحفيزية</strong>
+        <div class="field">
+          <label>نوع المشاركة</label>
+          <select id="azkarCategory">
+            <option value="دعاء وذكر">🤲 دعاء وذكر</option>
+            <option value="تذكير بالامتحانات">📅 تذكير واستعداد للامتحانات</option>
+            <option value="رسالة تحفيزية">💡 رسالة تحفيزية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>الاسم</label>
+          <input id="azkarAuthor" type="text" placeholder="اكتبي اسمك أو صفة النشر" />
+        </div>
+        <div class="field">
+          <label>النص *</label>
+          <textarea id="azkarInput" placeholder="اكتبي الدعاء، تذكير الامتحان، أو الرسالة التحفيزية هنا..."></textarea>
+        </div>
+        <button class="btn btn-amber" type="button" onclick="addAzkarItem()">نشر في قسم الأذكار والتحفيز</button>
+      </div>
+
+      <div id="azkarList"></div>
     </section>
 
-    <!-- لوحة الإدارة -->
-    <section id="admin" class="panel">
-      <div class="card">
-        <h2>دخول لوحة الإدارة</h2>
-        <div class="grid-2" style="align-items: end;">
-          <div>
-            <label for="adminCodeInput">رمز الإدارة</label>
-            <input id="adminCodeInput" type="password" placeholder="أدخل رمز الإدارة" />
-          </div>
-          <div>
-            <button id="adminLoginBtn" class="btn">دخول الإدارة</button>
-          </div>
+    <!-- 4. توثيق طالب (جامعة أفريقيا العالمية - الدخول بالاسم) -->
+    <section id="panel-verify" class="panel">
+      <h2>طلب توثيق طالب — جامعة أفريقيا العالمية</h2>
+      <p style="color:var(--muted); font-size:0.86rem; margin-top:-6px;">
+        أدخل اسمك الكامل وارفق صورة البطاقة الجامعية أو إثبات القيد ليتم اعتمادك ومنحك رمز الدخول.
+      </p>
+      <div class="field">
+        <label>الاسم الكامل للطالب (الدخول بالاسم) *</label>
+        <input id="reqName" type="text" placeholder="مثال: محمد أحمد علي" />
+      </div>
+      <div class="field">
+        <label>الجامعة *</label>
+        <input id="reqUni" type="text" value="جامعة أفريقيا العالمية" readonly />
+      </div>
+      <div class="field">
+        <label>التخصص الهندسي *</label>
+        <select id="reqDept"></select>
+      </div>
+      <div class="field">
+        <label>الرقم الجامعي أو وسيلة تواصل (اختياري)</label>
+        <input id="reqContact" type="text" placeholder="رقم جامعي أو واتساب" />
+      </div>
+      <div class="field">
+        <label>إرفاق صورة البطاقة الجامعية أو إثبات القيد (إجباري *) — يتم ضغطها تلقائياً</label>
+        <input id="reqProof" type="file" accept="image/*" />
+      </div>
+      <button class="btn btn-primary" type="button" onclick="submitVerification()">إرسال طلب التوثيق</button>
+    </section>
+
+    <!-- 5. لوحة الإدارة -->
+    <section id="panel-admin" class="panel">
+      <h2>لوحة الإدارة (BASMA2026)</h2>
+      <div id="adminLoginBox">
+        <div class="field">
+          <label>رمز دخول الإدارة أو رمز نائب معتمد</label>
+          <input id="adminPassInput" type="password" placeholder="أدخلي رمز الإدارة أو النائب" />
         </div>
-        <div id="adminAuthStatus" class="status-msg"></div>
+        <button class="btn btn-primary" type="button" onclick="loginAdmin()">دخول الإدارة</button>
       </div>
 
-      <div id="adminDashboard" style="display: none;">
-        <div class="card">
-          <h2>إعدادات الجرعة اليومية</h2>
-          <div class="grid-2" style="align-items: end;">
-            <div>
-              <label for="dailyLimitInput">الحد الأقصى للمنشورات لكل طالب يومياً</label>
-              <input id="dailyLimitInput" type="number" min="1" max="50" value="3" />
-            </div>
-            <div>
-              <button id="saveLimitBtn" class="btn green">حفظ الحد اليومي</button>
-            </div>
+      <div id="adminArea" style="display:none;">
+        <div class="field" style="margin-top:10px;">
+          <label>الحد اليومي للمنشورات لكل طالب</label>
+          <div style="display:flex; gap:8px;">
+            <input id="dailyLimitInput" type="number" min="1" max="50" />
+            <button class="btn btn-green" type="button" onclick="saveDailyLimit()">حفظ</button>
           </div>
-          <div id="limitStatus" class="status-msg"></div>
         </div>
 
-        <div class="card">
-          <h2>طلبات توثيق الطلاب</h2>
-          <div id="requestsList">جاري التحميل...</div>
+        <!-- إدارة النواب: إضافة نائب وإقالة نائب -->
+        <div style="background:#0f172a; border:1px solid var(--border); border-radius:12px; padding:12px; margin-top:16px;">
+          <h3 style="margin:0 0 8px; color:var(--primary);">👥 إدارة النواب (إضافة وإقالة)</h3>
+          <div class="field">
+            <label>اسم النائب *</label>
+            <input id="deputyNameInput" type="text" placeholder="مثال: سارة حسن" />
+          </div>
+          <div class="field">
+            <label>رمز دخول النائب (اختياري — يتم توليده تلقائياً إن تُرك فارغاً)</label>
+            <input id="deputyCodeInput" type="text" placeholder="مثال: DEP-2026" />
+          </div>
+          <button class="btn btn-primary" type="button" onclick="addDeputy()">➕ إضافة نائب</button>
+          <div id="deputiesList" style="margin-top:12px;"></div>
         </div>
 
-        <div class="card">
-          <h2>الطلاب المعتمدون وإدارة الحظر</h2>
-          <div id="studentsList">جاري التحميل...</div>
-        </div>
+        <!-- البلاغات والشتائم التلقائية والحظر لمدة شهر -->
+        <h3 style="margin-top:18px; color:var(--red);">🚨 البلاغات، الشتائم الملتقطة تلقائياً، وسجل الحظر (لمدة شهر)</h3>
+        <div id="reportsList"></div>
+
+        <h3 style="margin-top:18px; color:var(--amber);">📋 طلبات التوثيق المعلقة</h3>
+        <div id="pendingList"></div>
+
+        <h3 style="margin-top:18px; color:var(--green);">✅ الطلاب المعتمدون</h3>
+        <div id="approvedList"></div>
       </div>
     </section>
-  </main>
+  </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc,
-      getDoc, setDoc, query, orderBy, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <script>
+    const ROOMS = [
+      { id: "general", name: "الغرفة العامة (كل التخصصات)", color: "#0ea5e9" },
+      { id: "civil", name: "هندسة مدنية", color: "#eab308" },
+      { id: "arch", name: "هندسة معمارية", color: "#ec4899" },
+      { id: "elec", name: "هندسة كهربائية وإلكترونية", color: "#3b82f6" },
+      { id: "mech", name: "هندسة ميكانيكية", color: "#f97316" },
+      { id: "comp", name: "هندسة حاسوب وبرمجيات", color: "#8b5cf6" },
+      { id: "chem", name: "هندسة كيميائية", color: "#10b981" },
+      { id: "petro", name: "هندسة نفط", color: "#ef4444" },
+      { id: "other", name: "هندسة عامة / أخرى", color: "#64748b" }
+    ];
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyA2u0x8-example-replace-if-needed",
-      authDomain: "basma-muhandis-40cd3.firebaseapp.com",
-      projectId: "basma-muhandis-40cd3",
-      storageBucket: "basma-muhandis-40cd3.appspot.com",
-      messagingSenderId: "1234567890",
-      appId: "1:1234567890:web:abcdef123456"
+    const DAILY_QUOTES = [
+      "كل معادلة صعبة اليوم هي خطوة نحو مهندس متميز غداً — استمر ولا تتوقف.",
+      "النجاح في الهندسة لا يأتي بالصدفة، بل بالصبر والمثابرة وتنظيم الوقت قبل الامتحانات.",
+      "اجعل بصمتك في جامعتك علماً نافعاً وأخلاقاً طيبة تبقى شاهدة لك.",
+      "ابدأ بالمادة الأصعب اليوم ولو لساعة واحدة؛ الإنجاز الصغير يصنع فرقاً كبيراً.",
+      "تذكّر أن الله لا يضيع أجر من أحسن عملاً — توكّل على الله وخذ بالأسباب."
+    ];
+
+    const DEFAULT_AZKAR = [
+      {
+        id: 1,
+        category: "دعاء وذكر",
+        author: "إدارة المنصة",
+        text: "اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً. اللهم افتح علينا فتوح العارفين وبارك لنا في أوقاتنا.",
+        time: "ثابت"
+      },
+      {
+        id: 2,
+        category: "تذكير بالامتحانات",
+        author: "إدارة المنصة",
+        text: "تذكير هام: راجعوا الملخصات والتمارين السابقة أولاً بأول قبل فترة الامتحانات، وشاركوا زملاءكم الأسئلة المهمة في غرف تخصصاتكم.",
+        time: "تذكير دوري"
+      }
+    ];
+
+    const PROFANITY_PATTERNS = [
+      /كلب/i, /حمار/i, /تافه/i, /غبي/i, /حقير/i, /زبال/i, /قذر/i, /وسخ/i,
+      /شرموط/i, /عاهر/i, /منيك/i, /خول/i, /متناك/i, /يلعن/i, /لعنة/i, /تبا/i,
+      /احا/i, /عرص/i, /طيز/i, /كسم/i, /كس اخت/i, /ابن الكلب/i, /يا واطي/i
+    ];
+
+    const STORE_KEYS = {
+      pending: "bm_pending_v5",
+      approved: "bm_approved_v5",
+      posts: "bm_posts_v5",
+      azkar: "bm_azkar_v5",
+      deputies: "bm_deputies_v5",
+      reports: "bm_reports_v5",
+      limit: "bm_limit_v5"
     };
 
-    const ADMIN_CODE = "BASMA2026";
-    const FIXED_UNIVERSITY = "جامعة أفريقيا العالمية";
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+    let currentRoomFilter = "all";
+    let adminLoggedIn = false;
+    let currentAdminRole = "";
 
-    // التنقل بين التبويبات
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-        if (btn.dataset.tab === "feed") loadPosts();
+    function getStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function setStore(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function showBanner(type, title, message) {
+      const box = document.getElementById("globalAlert");
+      box.className = "alert-box " + (type || "");
+      box.innerHTML = `<span class="alert-title">${title}</span><span>${message}</span>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyAppLink() {
+      const url = window.location.origin + window.location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showBanner("success", "✅ تم نسخ رابط المنصة:", url);
+        }).catch(() => {
+          showBanner("warn", "🔗 رابط المنصة:", url);
+        });
+      } else {
+        showBanner("warn", "🔗 رابط المنصة:", url);
+      }
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("panel-" + tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function containsProfanity(text) {
+      const normalized = String(text || "").replace(/(.)\1{2,}/g, "$1");
+      return PROFANITY_PATTERNS.some(rx => rx.test(text) || rx.test(normalized));
+    }
+
+    function applyMonthBan(senderCode, senderName, reason, sampleText) {
+      const untilMs = Date.now() + THIRTY_DAYS_MS;
+      const untilText = new Date(untilMs).toLocaleDateString("ar-SD");
+
+      if (senderCode && senderCode !== "ADMIN_MASTER") {
+        const approved = getStore(STORE_KEYS.approved, []);
+        const st = approved.find(s => s.code === senderCode);
+        if (st) {
+          st.banned = true;
+          st.bannedUntil = untilMs;
+          st.banReason = reason;
+          setStore(STORE_KEYS.approved, approved);
+        }
+      }
+
+      const reports = getStore(STORE_KEYS.reports, []);
+      reports.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        senderCode: senderCode || "غير معروف",
+        senderName: senderName || "مجهول",
+        reason,
+        sampleText,
+        bannedUntilText: untilText,
+        time: new Date().toLocaleString("ar-SD")
       });
-    });
-
-    function showStatus(el, msg, type = "ok") {
-      el.textContent = msg;
-      el.className = `status-msg ${type}`;
+      setStore(STORE_KEYS.reports, reports);
     }
 
-    function todayKey() {
-      return new Date().toISOString().slice(0, 10);
+    function isStudentBanned(student) {
+      if (!student) return false;
+      if (student.bannedUntil && Date.now() > student.bannedUntil) {
+        student.banned = false;
+        student.bannedUntil = null;
+        return false;
+      }
+      return Boolean(student.banned);
     }
 
-    async function getDailyLimit() {
-      const snap = await getDoc(doc(db, "settings", "config"));
-      return snap.exists() && snap.data().dailyLimit ? Number(snap.data().dailyLimit) : 3;
+    function initSelectsAndRooms() {
+      const postRoom = document.getElementById("postRoom");
+      const reqDept = document.getElementById("reqDept");
+      postRoom.innerHTML = "";
+      reqDept.innerHTML = "";
+
+      ROOMS.forEach(r => {
+        const opt1 = document.createElement("option");
+        opt1.value = r.id;
+        opt1.textContent = r.name;
+        postRoom.appendChild(opt1);
+
+        if (r.id !== "general") {
+          const opt2 = document.createElement("option");
+          opt2.value = r.name;
+          opt2.textContent = r.name;
+          reqDept.appendChild(opt2);
+        }
+      });
+
+      renderRoomsBar();
+      renderPosts();
+      renderDailyQuote();
+      renderAzkar();
     }
 
-    async function compressImage(file, maxWidth = 900, quality = 0.72) {
+    function renderRoomsBar() {
+      const bar = document.getElementById("roomsFilterBar");
+      bar.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "room-pill" + (currentRoomFilter === "all" ? " active" : "");
+      allBtn.style.background = "#334155";
+      allBtn.textContent = "🌐 عرض كل الغرف";
+      allBtn.onclick = () => { currentRoomFilter = "all"; renderRoomsBar(); renderPosts(); };
+      bar.appendChild(allBtn);
+
+      ROOMS.forEach(r => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "room-pill" + (currentRoomFilter === r.id ? " active" : "");
+        btn.style.background = r.color;
+        btn.textContent = r.name;
+        btn.onclick = () => { currentRoomFilter = r.id; renderRoomsBar(); renderPosts(); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderPosts() {
+      const list = document.getElementById("postsList");
+      const posts = getStore(STORE_KEYS.posts, []);
+      const filtered = currentRoomFilter === "all" ? posts : posts.filter(p => p.roomId === currentRoomFilter);
+
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; padding:18px 0;">لا توجد رسائل أو بصمات في هذه الغرفة بعد.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const roomObj = ROOMS.find(r => r.id === p.roomId) || ROOMS[0];
+        const senderDisplay = p.isAnon
+          ? "مجهول"
+          : `${escapeHtml(p.authorName)} (${escapeHtml(p.authorDept)})`;
+
+        // رؤية هوية المرسل الحقيقية للإدارة في كل الحالات (حتى لو أرسل كمجهول)
+        const adminIdentityTag = adminLoggedIn
+          ? `<span style="color:var(--amber); font-size:0.78rem; font-weight:700;"> [المرسل الفعلي للإدارة: ${escapeHtml(p.authorName)} | ${escapeHtml(p.code)}]</span>`
+          : "";
+
+        const targetHtml = p.targetStudent
+          ? `<div class="to-tag">📩 موجّه إلى: ${escapeHtml(p.targetStudent)}</div>`
+          : "";
+
+        const reportBtn = `<button class="btn btn-amber btn-sm" onclick="reportPost(${p.id})">🚩 إبلاغ (${p.reportsCount || 0}/2)</button>`;
+        const delBtn = adminLoggedIn
+          ? `<button class="btn btn-red btn-sm" onclick="deletePost(${p.id})">حذف</button>`
+          : "";
+
+        return `
+          <div class="post-card" style="border-right-color:${roomObj.color};">
+            <div class="post-meta">
+              <span class="badge" style="background:${roomObj.color};">${roomObj.name}</span>
+              <span>${p.time} ${reportBtn} ${delBtn}</span>
+            </div>
+            <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:4px;">
+              <strong>المرسل:</strong> ${senderDisplay}${adminIdentityTag}
+            </div>
+            ${targetHtml}
+            <p class="post-body">${escapeHtml(p.content)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function submitPost() {
+      const code = document.getElementById("postCode").value.trim().toUpperCase();
+      const roomId = document.getElementById("postRoom").value;
+      const mode = document.getElementById("postIdentityMode").value;
+      const targetStudent = document.getElementById("postTargetStudent").value.trim();
+      const content = document.getElementById("postContent").value.trim();
+
+      if (!code || !content) {
+        showBanner("error", "❌ بيانات ناقصة:", "يرجى إدخال رمز الاعتماد ونص الرسالة قبل الإرسال.");
+        return;
+      }
+
+      let senderName = "";
+      let senderDept = "جامعة أفريقيا العالمية";
+      let senderCode = code;
+
+      if (code === "BASMA2026") {
+        senderName = "الإدارة";
+        senderDept = "إدارة بصمة مهندس";
+        senderCode = "ADMIN_MASTER";
+      } else {
+        const deputies = getStore(STORE_KEYS.deputies, []);
+        const dep = deputies.find(d => d.code === code);
+        if (dep) {
+          senderName = dep.name;
+          senderDept = "نائب الإدارة";
+        } else {
+          const approved = getStore(STORE_KEYS.approved, []);
+          const student = approved.find(s => s.code === code);
+          if (!student) {
+            showBanner("error", "⛔ رمز غير معتمد:", "هذا الرمز غير مسجل. يرجى إرسال طلب توثيق أولاً.");
+            return;
+          }
+          if (isStudentBanned(student)) {
+            setStore(STORE_KEYS.approved, approved);
+            const untilStr = student.bannedUntil ? new Date(student.bannedUntil).toLocaleDateString("ar-SD") : "شهر";
+            showBanner("error", "🚫 حساب محظور:", `هذا الحساب محظور حتى (${untilStr}) بسبب مخالفة أو بلاغات.`);
+            return;
+          }
+          setStore(STORE_KEYS.approved, approved);
+
+          const limit = Number(getStore(STORE_KEYS.limit, 5));
+          const today = new Date().toISOString().slice(0, 10);
+          const posts = getStore(STORE_KEYS.posts, []);
+          const todayCount = posts.filter(p => p.code === code && p.date === today).length;
+          if (todayCount >= limit) {
+            showBanner("warn", "⚠️ تم الوصول للحد اليومي:", `الحد المسموح به يومياً هو (${limit}) رسائل.`);
+            return;
+          }
+
+          senderName = student.name;
+          senderDept = student.dept;
+        }
+      }
+
+      if (containsProfanity(content)) {
+        applyMonthBan(senderCode, senderName, "التقاط شتيمة أو لفظ مسيء تلقائياً بواسطة الفلتر", content);
+        if (adminLoggedIn) renderAdminLists();
+        showBanner(
+          "error",
+          "🚫 تم إيقاف الرسالة وتطبيق حظر لمدة شهر:",
+          "التقط الفلتر التلقائي ألفاظاً مسيئة/شتائم، وتم تسجيل المخالفة في البلاغات مع حظر لمدة شهر (30 يوماً)."
+        );
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const posts = getStore(STORE_KEYS.posts, []);
+      posts.unshift({
+        id: Date.now(),
+        code: senderCode,
+        roomId,
+        isAnon: mode === "anon",
+        authorName: senderName,
+        authorDept: senderDept,
+        targetStudent,
+        content,
+        reportsCount: 0,
+        date: today,
+        time: new Date().toLocaleString("ar-SD")
+      });
+
+      setStore(STORE_KEYS.posts, posts);
+      document.getElementById("postContent").value = "";
+      document.getElementById("postTargetStudent").value = "";
+      showBanner(
+        "success",
+        "✅ تم إرسال الرسالة بنجاح:",
+        mode === "anon" ? "تم إرسال رسالتك كمجهول في الغرفة." : "تم إرسال رسالتك باسمك في الغرفة."
+      );
+      renderPosts();
+      switchTab("rooms", document.querySelectorAll(".tab-btn")[0]);
+    }
+
+    function reportPost(postId) {
+      const posts = getStore(STORE_KEYS.posts, []);
+      const idx = posts.findIndex(p => p.id === postId);
+      if (idx === -1) return;
+
+      const post = posts[idx];
+      post.reportsCount = (post.reportsCount || 0) + 1;
+
+      if (post.reportsCount >= 2) {
+        posts.splice(idx, 1);
+        setStore(STORE_KEYS.posts, posts);
+        applyMonthBan(
+          post.code,
+          post.authorName,
+          "وصول عدد البلاغات إلى (2) بلاغات — حذف تلقائي وحظر لمدة شهر",
+          post.content
+        );
+        renderPosts();
+        if (adminLoggedIn) renderAdminLists();
+        showBanner(
+          "warn",
+          "🚨 تم حذف الرسالة وتطبيق حظر لمدة شهر:",
+          "وصلت الرسالة إلى بلاغين (2)، فتم حذفها تلقائياً وتطبيق حظر لمدة شهر (30 يوماً) وتسجيلها في البلاغات."
+        );
+      } else {
+        setStore(STORE_KEYS.posts, posts);
+        renderPosts();
+        showBanner("warn", "🚩 تم تسجيل بلاغ:", `تم تسجيل بلاغ واحد على الرسالة (${post.reportsCount}/2). عند البلاغ الثاني تُحذف ويُطبق حظر شهر تلقائياً.`);
+      }
+    }
+
+    function deletePost(id) {
+      const posts = getStore(STORE_KEYS.posts, []).filter(p => p.id !== id);
+      setStore(STORE_KEYS.posts, posts);
+      renderPosts();
+      showBanner("success", "🗑️ تم الحذف:", "تم حذف الرسالة من الغرفة.");
+    }
+
+    function renderDailyQuote() {
+      const dayIndex = Math.floor(Date.now() / 86400000) % DAILY_QUOTES.length;
+      document.getElementById("dailyMotivationText").textContent = DAILY_QUOTES[dayIndex];
+    }
+
+    function renderAzkar() {
+      const list = document.getElementById("azkarList");
+      const items = getStore(STORE_KEYS.azkar, DEFAULT_AZKAR);
+      list.innerHTML = items.map(item => {
+        const delBtn = adminLoggedIn
+          ? `<button class="btn btn-red btn-sm" onclick="deleteAzkar(${item.id})">حذف</button>`
+          : "";
+        return `
+          <div class="post-card" style="border-right-color:#f59e0b;">
+            <div class="post-meta">
+              <span class="badge" style="background:#d97706;">${escapeHtml(item.category)}</span>
+              <span>${escapeHtml(item.author)} • ${escapeHtml(item.time)} ${delBtn}</span>
+            </div>
+            <p class="post-body">${escapeHtml(item.text)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addAzkarItem() {
+      const category = document.getElementById("azkarCategory").value;
+      const author = document.getElementById("azkarAuthor").value.trim() || "مشاركة من المنصة";
+      const text = document.getElementById("azkarInput").value.trim();
+
+      if (!text) {
+        showBanner("error", "❌ الحقل فارغ:", "اكتبي النص أولاً قبل النشر في قسم الأذكار والتحفيز.");
+        return;
+      }
+
+      const items = getStore(STORE_KEYS.azkar, DEFAULT_AZKAR);
+      items.unshift({
+        id: Date.now(),
+        category,
+        author,
+        text,
+        time: new Date().toLocaleDateString("ar-SD")
+      });
+      setStore(STORE_KEYS.azkar, items);
+      document.getElementById("azkarInput").value = "";
+      renderAzkar();
+      showBanner("success", "✅ تمت الإضافة:", "تم نشر المحتوى في قسم الأذكار والتحفيز.");
+    }
+
+    function deleteAzkar(id) {
+      const items = getStore(STORE_KEYS.azkar, DEFAULT_AZKAR).filter(i => i.id !== id);
+      setStore(STORE_KEYS.azkar, items);
+      renderAzkar();
+    }
+
+    function compressImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            const maxW = 700;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -469,249 +884,222 @@
       });
     }
 
-    // تحميل المنشورات
-    async function loadPosts() {
-      const listEl = document.getElementById("postsList");
-      const specFilter = document.getElementById("filterSpec").value;
-      listEl.innerHTML = "جاري تحميل البصمات...";
-
-      try {
-        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        const items = [];
-        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-
-        const filtered = specFilter === "ALL"
-          ? items
-          : items.filter((p) => p.spec === specFilter);
-
-        if (!filtered.length) {
-          listEl.innerHTML = `<div class="card">لا توجد بصمات منشورة في هذا التخصص حالياً.</div>`;
-          return;
-        }
-
-        listEl.innerHTML = filtered.map((p) => `
-          <article class="post-item">
-            <div class="post-meta">
-              <span class="badge">${p.spec || "هندسة عامة / أخرى"}</span>
-              <span>رمز الطالب: ${p.authorCode || "مجهول"} • ${p.dayKey || ""}</span>
-            </div>
-            <div class="post-text">${(p.content || "").replace(/</g, "&lt;")}</div>
-            ${p.imageData ? `<img class="post-img" src="${p.imageData}" alt="مرفق بصمة" />` : ""}
-          </article>
-        `).join("");
-      } catch (err) {
-        listEl.innerHTML = `<div class="card">تعذر تحميل البصمات: ${err.message}</div>`;
-      }
-    }
-
-    document.getElementById("filterSpec").addEventListener("change", loadPosts);
-
-    // نشر بصمة جديدة
-    document.getElementById("submitPostBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("postStatus");
-      const spec = document.getElementById("postSpec").value;
-      const codeInput = document.getElementById("postAuthorCode").value.trim() || document.getElementById("studentCodeInput").value.trim();
-      const content = document.getElementById("postContent").value.trim();
-      const fileInput = document.getElementById("postImage");
-
-      if (!codeInput) return showStatus(statusEl, "يرجى إدخال رمز الطالب المعتمد.", "err");
-      if (!content) return showStatus(statusEl, "يرجى كتابة محتوى البصمة.", "err");
-
-      try {
-        const studentSnap = await getDoc(doc(db, "students", codeInput));
-        if (!studentSnap.exists()) {
-          return showStatus(statusEl, "رمز الطالب غير معتمد. اطلب التوثيق من تبويب توثيق طالب.", "err");
-        }
-        if (studentSnap.data().banned) {
-          return showStatus(statusEl, "هذا الرمز محظور مؤقتاً من النشر.", "err");
-        }
-
-        const limit = await getDailyLimit();
-        const day = todayKey();
-        const usageRef = doc(db, "dailyUsage", `${codeInput}_${day}`);
-        const usageSnap = await getDoc(usageRef);
-        const currentCount = usageSnap.exists() ? Number(usageSnap.data().count || 0) : 0;
-
-        if (currentCount >= limit) {
-          return showStatus(statusEl, `لقد بلغت الحد اليومي المسموح (${limit} منشورات).`, "err");
-        }
-
-        let imageData = "";
-        if (fileInput.files && fileInput.files[0]) {
-          imageData = await compressImage(fileInput.files[0]);
-        }
-
-        await addDoc(collection(db, "posts"), {
-          spec,
-          authorCode: codeInput,
-          content,
-          imageData,
-          dayKey: day,
-          createdAt: serverTimestamp()
-        });
-
-        await setDoc(usageRef, { code: codeInput, dayKey: day, count: currentCount + 1 }, { merge: true });
-        document.getElementById("postContent").value = "";
-        fileInput.value = "";
-        showStatus(statusEl, "تم نشر بصمتك بنجاح.", "ok");
-      } catch (err) {
-        showStatus(statusEl, `حدث خطأ أثناء النشر: ${err.message}`, "err");
-      }
-    });
-
-    // إرسال طلب توثيق طالب (جامعة أفريقيا العالمية + إثبات إجباري)
-    document.getElementById("submitVerifyBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("verifyStatus");
+    async function submitVerification() {
       const name = document.getElementById("reqName").value.trim();
-      const uni = FIXED_UNIVERSITY;
-      const spec = document.getElementById("reqSpec").value.trim();
+      const dept = document.getElementById("reqDept").value;
       const contact = document.getElementById("reqContact").value.trim();
-      const proofInput = document.getElementById("reqProofImage");
+      const fileInput = document.getElementById("reqProof");
 
-      if (!name || !spec) {
-        return showStatus(statusEl, "يرجى إكمال الاسم/الكنية والتخصص.", "err");
+      if (!name) {
+        showBanner("error", "❌ الاسم مطلوب:", "يرجى إدخال الاسم الكامل للطالب.");
+        return;
       }
-
-      if (!proofInput.files || !proofInput.files[0]) {
-        return showStatus(statusEl, "إرفاق صورة البطاقة الجامعية أو ما يثبت القيد ضروري لإتمام طلب التوثيق.", "err");
+      if (!fileInput.files || !fileInput.files[0]) {
+        showBanner("error", "❌ صورة البطاقة الجامعية إجبارية:", "يرجى إرفاق صورة البطاقة الجامعية أو إثبات القيد في جامعة أفريقيا العالمية.");
+        return;
       }
 
       try {
-        const proofImage = await compressImage(proofInput.files[0], 1000, 0.78);
-
-        await addDoc(collection(db, "verificationRequests"), {
+        const proofData = await compressImage(fileInput.files[0]);
+        const pending = getStore(STORE_KEYS.pending, []);
+        pending.unshift({
+          id: Date.now(),
           name,
-          uni,
-          spec,
+          uni: "جامعة أفريقيا العالمية",
+          dept,
           contact,
-          proofImage,
-          status: "pending",
-          createdAt: serverTimestamp()
+          proofData,
+          time: new Date().toLocaleString("ar-SD")
         });
+        setStore(STORE_KEYS.pending, pending);
 
         document.getElementById("reqName").value = "";
         document.getElementById("reqContact").value = "";
-        proofInput.value = "";
-        showStatus(statusEl, "تم إرسال طلب التوثيق مع إثبات جامعة أفريقيا العالمية بنجاح.", "ok");
+        fileInput.value = "";
+        showBanner("success", "✅ تم إرسال طلب التوثيق:", "تم استلام طلبك وصورة البطاقة الجامعية للمراجعة.");
       } catch (err) {
-        showStatus(statusEl, `تعذر إرسال الطلب: ${err.message}`, "err");
-      }
-    });
-
-    // دخول لوحة الإدارة
-    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
-      const authStatus = document.getElementById("adminAuthStatus");
-      const entered = document.getElementById("adminCodeInput").value.trim();
-
-      if (entered !== ADMIN_CODE) {
-        return showStatus(authStatus, "رمز الإدارة غير صحيح.", "err");
-      }
-
-      showStatus(authStatus, "تم الدخول إلى لوحة الإدارة بنجاح.", "ok");
-      document.getElementById("adminDashboard").style.display = "block";
-      document.getElementById("dailyLimitInput").value = await getDailyLimit();
-      loadAdminData();
-    });
-
-    // حفظ الحد اليومي
-    document.getElementById("saveLimitBtn").addEventListener("click", async () => {
-      const limitStatus = document.getElementById("limitStatus");
-      const val = Number(document.getElementById("dailyLimitInput").value);
-      if (!val || val < 1 || val > 50) {
-        return showStatus(limitStatus, "أدخل رقماً صحيحاً بين 1 و 50.", "err");
-      }
-      try {
-        await setDoc(doc(db, "settings", "config"), { dailyLimit: val }, { merge: true });
-        showStatus(limitStatus, "تم حفظ الحد اليومي بنجاح.", "ok");
-      } catch (err) {
-        showStatus(limitStatus, `تعذر الحفظ: ${err.message}`, "err");
-      }
-    });
-
-    async function loadAdminData() {
-      const reqEl = document.getElementById("requestsList");
-      const stuEl = document.getElementById("studentsList");
-      reqEl.innerHTML = "جاري التحميل...";
-      stuEl.innerHTML = "جاري التحميل...";
-
-      const reqSnap = await getDocs(collection(db, "verificationRequests"));
-      const pending = [];
-      reqSnap.forEach((d) => {
-        const data = d.data();
-        if (data.status === "pending") pending.push({ id: d.id, ...data });
-      });
-
-      if (!pending.length) {
-        reqEl.innerHTML = "<p style='color: var(--muted);'>لا توجد طلبات معلقة حالياً.</p>";
-      } else {
-        reqEl.innerHTML = pending.map((r) => `
-          <div class="req-row">
-            <div>
-              <strong>${r.name}</strong> — <span style="color: var(--accent);">${r.spec}</span><br/>
-              <small style="color: var(--muted);">${r.uni || FIXED_UNIVERSITY} ${r.contact ? "• " + r.contact : ""}</small>
-              ${r.proofImage ? `<a href="${r.proofImage}" target="_blank" rel="noopener noreferrer"><img class="proof-img" src="${r.proofImage}" alt="إثبات البطاقة الجامعية" /></a>` : `<br/><small style="color: var(--danger);">لا يوجد مرفق إثبات</small>`}
-            </div>
-            <div class="actions-row">
-              <button class="btn green" onclick="window.approveStudent('${r.id}', '${encodeURIComponent(r.name)}', '${encodeURIComponent(r.spec)}')">اعتماد ومنح رمز</button>
-              <button class="btn danger" onclick="window.rejectRequest('${r.id}')">رفض</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const stuSnap = await getDocs(collection(db, "students"));
-      const students = [];
-      stuSnap.forEach((d) => students.push({ code: d.id, ...d.data() }));
-
-      if (!students.length) {
-        stuEl.innerHTML = "<p style='color: var(--muted);'>لا يوجد طلاب معتمدون بعد.</p>";
-      } else {
-        stuEl.innerHTML = students.map((s) => `
-          <div class="req-row">
-            <div>
-              <strong>الرمز: ${s.code}</strong> — ${s.name || ""}<br/>
-              <small style="color: var(--muted);">${s.uni || FIXED_UNIVERSITY} • ${s.spec || ""} • الحالة: ${s.banned ? "محظور" : "نشط"}</small>
-            </div>
-            <div class="actions-row">
-              <button class="btn ${s.banned ? "green" : "warn"}" onclick="window.toggleBan('${s.code}', ${!s.banned})">
-                ${s.banned ? "فك الحظر" : "حظر"}
-              </button>
-            </div>
-          </div>
-        `).join("");
+        showBanner("error", "❌ خطأ في الصورة:", "تعذّر قراءة الصورة المرفقة، جرّبي صورة أخرى.");
       }
     }
 
-    window.approveStudent = async (reqId, encodedName, encodedSpec) => {
+    function loginAdmin() {
+      const pass = document.getElementById("adminPassInput").value.trim().toUpperCase();
+      const deputies = getStore(STORE_KEYS.deputies, []);
+      const isMaster = pass === "BASMA2026";
+      const matchedDeputy = deputies.find(d => d.code === pass);
+
+      if (!isMaster && !matchedDeputy) {
+        showBanner("error", "⛔ رمز الدخول غير صحيح:", "تأكدي من رمز الإدارة أو رمز النائب المعتمد.");
+        return;
+      }
+
+      adminLoggedIn = true;
+      currentAdminRole = isMaster ? "الإدارة العامة" : `نائب: ${matchedDeputy.name}`;
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminArea").style.display = "block";
+      document.getElementById("dailyLimitInput").value = getStore(STORE_KEYS.limit, 5);
+      renderAdminLists();
+      renderPosts();
+      renderAzkar();
+      showBanner("success", `🛡️ تم الدخول (${currentAdminRole}):`, "يمكنكِ الآن إدارة البلاغات والحظر والنواب والطلبات والمنشورات.");
+    }
+
+    function addDeputy() {
+      const name = document.getElementById("deputyNameInput").value.trim();
+      let code = document.getElementById("deputyCodeInput").value.trim().toUpperCase();
+
+      if (!name) {
+        showBanner("error", "❌ اسم النائب مطلوب:", "اكتبي اسم النائب قبل الإضافة.");
+        return;
+      }
+      if (!code) {
+        code = "DEP-" + Math.floor(1000 + Math.random() * 9000);
+      }
+
+      const deputies = getStore(STORE_KEYS.deputies, []);
+      if (deputies.some(d => d.code === code) || code === "BASMA2026") {
+        showBanner("error", "⚠️ الرمز مستخدم مسبقاً:", "اختاري رمزاً آخر للنائب.");
+        return;
+      }
+
+      deputies.unshift({ id: Date.now(), name, code });
+      setStore(STORE_KEYS.deputies, deputies);
+      document.getElementById("deputyNameInput").value = "";
+      document.getElementById("deputyCodeInput").value = "";
+      renderAdminLists();
+      showBanner("success", "✅ تمت إضافة النائب:", `الاسم: ${name} | رمز الدخول: ${code}`);
+    }
+
+    function removeDeputy(id) {
+      const deputies = getStore(STORE_KEYS.deputies, []).filter(d => d.id !== id);
+      setStore(STORE_KEYS.deputies, deputies);
+      renderAdminLists();
+      showBanner("warn", "🛑 تمت إقالة النائب:", "تم إلغاء صلاحية النائب وحذفه من القائمة.");
+    }
+
+    function saveDailyLimit() {
+      const val = Math.max(1, Number(document.getElementById("dailyLimitInput").value || 5));
+      setStore(STORE_KEYS.limit, val);
+      showBanner("success", "✅ تم الحفظ:", `الحد اليومي أصبح (${val}) رسائل لكل طالب.`);
+    }
+
+    function renderAdminLists() {
+      const deputies = getStore(STORE_KEYS.deputies, []);
+      const reports = getStore(STORE_KEYS.reports, []);
+      const pending = getStore(STORE_KEYS.pending, []);
+      const approved = getStore(STORE_KEYS.approved, []);
+
+      const depList = document.getElementById("deputiesList");
+      depList.innerHTML = deputies.length ? deputies.map(d => `
+        <div class="admin-item">
+          <div><strong>النائب:</strong> ${escapeHtml(d.name)} — <strong>الرمز:</strong> <span style="color:var(--primary);">${escapeHtml(d.code)}</span></div>
+          <div class="row-actions">
+            <button class="btn btn-red btn-sm" onclick="removeDeputy(${d.id})">🛑 إقالة النائب</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted); margin:6px 0 0;">لا يوجد نواب مضافون حالياً.</p>`;
+
+      const repList = document.getElementById("reportsList");
+      repList.innerHTML = reports.length ? reports.map(r => `
+        <div class="admin-item" style="border-color:var(--red);">
+          <div><strong>المرسل الفعلي:</strong> ${escapeHtml(r.senderName)} (${escapeHtml(r.senderCode)})</div>
+          <div><strong>السبب:</strong> ${escapeHtml(r.reason)}</div>
+          <div><strong>مدة الحظر التلقائي:</strong> حتى ${escapeHtml(r.bannedUntilText)} • ${escapeHtml(r.time)}</div>
+          <div style="margin-top:6px; color:#fca5a5;"><strong>النص:</strong> ${escapeHtml(r.sampleText)}</div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);">لا توجد بلاغات أو مخالفات مسجلة حالياً.</p>`;
+
+      const pList = document.getElementById("pendingList");
+      pList.innerHTML = pending.length ? pending.map(item => `
+        <div class="admin-item">
+          <div><strong>الاسم:</strong> ${escapeHtml(item.name)}</div>
+          <div><strong>الجامعة:</strong> ${escapeHtml(item.uni)} — <strong>التخصص:</strong> ${escapeHtml(item.dept)}</div>
+          ${item.contact ? `<div><strong>التواصل:</strong> ${escapeHtml(item.contact)}</div>` : ""}
+          <img class="proof-img" src="${item.proofData}" alt="إثبات القيد" />
+          <div class="row-actions">
+            <button class="btn btn-green" onclick="approveStudent(${item.id})">✅ اعتماد ومنح رمز</button>
+            <button class="btn btn-red" onclick="rejectStudent(${item.id})">❌ رفض وحذف</button>
+          </div>
+        </div>
+      `).join("") : `<p style="color:var(--muted);">لا توجد طلبات معلقة حالياً.</p>`;
+
+      const aList = document.getElementById("approvedList");
+      aList.innerHTML = approved.length ? approved.map(st => {
+        const bannedNow = isStudentBanned(st);
+        const untilStr = st.bannedUntil ? ` (حتى ${new Date(st.bannedUntil).toLocaleDateString("ar-SD")})` : "";
+        return `
+          <div class="admin-item">
+            <div><strong>${escapeHtml(st.name)}</strong> (${escapeHtml(st.dept)})</div>
+            <div>الرمز: <strong style="color:var(--primary);">${st.code}</strong> — الحالة: ${bannedNow ? "🚫 محظور" + untilStr : "✅ نشط"}</div>
+            <div class="row-actions">
+              <button class="btn btn-amber" onclick="toggleBan('${st.code}')">${bannedNow ? "فك الحظر" : "حظر لمدة شهر"}</button>
+            </div>
+          </div>
+        `;
+      }).join("") : `<p style="color:var(--muted);">لا يوجد طلاب معتمدون بعد.</p>`;
+    }
+
+    function approveStudent(id) {
+      const pending = getStore(STORE_KEYS.pending, []);
+      const idx = pending.findIndex(i => i.id === id);
+      if (idx === -1) return;
+
+      const req = pending[idx];
+      pending.splice(idx, 1);
+      setStore(STORE_KEYS.pending, pending);
+
       const code = "ENG-" + Math.floor(1000 + Math.random() * 9000);
-      await setDoc(doc(db, "students", code), {
-        name: decodeURIComponent(encodedName),
-        uni: FIXED_UNIVERSITY,
-        spec: decodeURIComponent(encodedSpec),
+      const approved = getStore(STORE_KEYS.approved, []);
+      approved.unshift({
+        name: req.name,
+        dept: req.dept,
+        code,
         banned: false,
-        approvedAt: serverTimestamp()
+        bannedUntil: null
       });
-      await updateDoc(doc(db, "verificationRequests", reqId), { status: "approved", assignedCode: code });
-      alert(`تم اعتماد الطالب ومنحه الرمز: ${code}`);
-      loadAdminData();
-    };
+      setStore(STORE_KEYS.approved, approved);
 
-    window.rejectRequest = async (reqId) => {
-      await deleteDoc(doc(db, "verificationRequests", reqId));
-      loadAdminData();
-    };
+      renderAdminLists();
+      showBanner("success", "✅ تم اعتماد الطالب بنجاح:", `الاسم: ${req.name} | الرمز الممنوح: ${code}`);
+    }
 
-    window.toggleBan = async (code, banState) => {
-      await updateDoc(doc(db, "students", code), { banned: banState });
-      loadAdminData();
-    };
+    function rejectStudent(id) {
+      const pending = getStore(STORE_KEYS.pending, []).filter(i => i.id !== id);
+      setStore(STORE_KEYS.pending, pending);
+      renderAdminLists();
+      showBanner("warn", "🗑️ تم رفض الطلب:", "تم حذف طلب التوثيق.");
+    }
+
+    function toggleBan(code) {
+      const approved = getStore(STORE_KEYS.approved, []);
+      const st = approved.find(s => s.code === code);
+      if (st) {
+        const currentlyBanned = isStudentBanned(st);
+        if (currentlyBanned) {
+          st.banned = false;
+          st.bannedUntil = null;
+        } else {
+          st.banned = true;
+          st.bannedUntil = Date.now() + THIRTY_DAYS_MS;
+        }
+        setStore(STORE_KEYS.approved, approved);
+        renderAdminLists();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    loadPosts();
+    initSelectsAndRooms();
   </script>
 </body>
 </html>
