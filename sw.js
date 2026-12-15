@@ -1,5 +1,5 @@
-const CACHE_NAME = "basma-muhandis-v2026-12-15";
-const ASSETS = [
+const cache_name = "basma-muhandis-v2026-12-15";
+cons assest = [
   "./",
   "./index.html",
   "./manifest.json"
