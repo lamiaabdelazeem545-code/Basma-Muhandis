@@ -50,12 +50,6 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .brand h1 { font-size: 1.15rem; color: var(--accent); }
     .brand small { display: block; color: var(--muted); font-size: 0.78rem; }
 
@@ -245,15 +239,11 @@
               <option value="ALL">كل التخصصات</option>
               <option value="هندسة كهربائية وإلكترونية">هندسة كهربائية وإلكترونية</option>
               <option value="هندسة مدنية">هندسة مدنية</option>
-<option value="هندسة معمارية">هندسة معمارية</option>
-
-
-
+              <option value="هندسة معمارية">هندسة معمارية</option>
               <option value="هندسة ميكانيكية">هندسة ميكانيكية</option>
               <option value="هندسة حاسوب وبرمجيات">هندسة حاسوب وبرمجيات</option>
-      <option value="هندسة كيميائية">هندسة كيميائية</option>
-<option value="هندسة نفط">هندسة نفط</option>
-
+              <option value="هندسة كيميائية">هندسة كيميائية</option>
+              <option value="هندسة نفط">هندسة نفط</option>
               <option value="هندسة عامة / أخرى">هندسة عامة / أخرى</option>
             </select>
           </div>
@@ -276,13 +266,11 @@
             <select id="postSpec">
               <option value="هندسة كهربائية وإلكترونية">هندسة كهربائية وإلكترونية</option>
               <option value="هندسة مدنية">هندسة مدنية</option>
-<option value="هندسة معمارية">هندسة معمارية</option>
-
+              <option value="هندسة معمارية">هندسة معمارية</option>
               <option value="هندسة ميكانيكية">هندسة ميكانيكية</option>
               <option value="هندسة حاسوب وبرمجيات">هندسة حاسوب وبرمجيات</option>
               <option value="هندسة كيميائية">هندسة كيميائية</option>
-<option value="هندسة نفط">هندسة نفط</option>
-
+              <option value="هندسة نفط">هندسة نفط</option>
               <option value="هندسة عامة / أخرى">هندسة عامة / أخرى</option>
             </select>
           </div>
@@ -327,7 +315,16 @@
         <div class="grid-2" style="margin-bottom: 12px;">
           <div>
             <label for="reqSpec">التخصص</label>
-            <input id="reqSpec" type="text" placeholder="مثال: هندسة كهربائية" />
+            <select id="reqSpec">
+              <option value="هندسة كهربائية وإلكترونية">هندسة كهربائية وإلكترونية</option>
+              <option value="هندسة مدنية">هندسة مدنية</option>
+              <option value="هندسة معمارية">هندسة معمارية</option>
+              <option value="هندسة ميكانيكية">هندسة ميكانيكية</option>
+              <option value="هندسة حاسوب وبرمجيات">هندسة حاسوب وبرمجيات</option>
+              <option value="هندسة كيميائية">هندسة كيميائية</option>
+              <option value="هندسة نفط">هندسة نفط</option>
+              <option value="هندسة عامة / أخرى">هندسة عامة / أخرى</option>
+            </select>
           </div>
           <div>
             <label for="reqContact">وسيلة تواصل مختصرة أو رقم جامعي/ملاحظة</label>
@@ -412,3 +409,276 @@
         document.getElementById(btn.dataset.tab).classList.add("active");
         if (btn.dataset.tab === "feed") loadPosts();
       });
+    });
+
+    function showStatus(el, msg, type = "ok") {
+      el.textContent = msg;
+      el.className = `status-msg ${type}`;
+    }
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    async function getDailyLimit() {
+      const snap = await getDoc(doc(db, "settings", "config"));
+      return snap.exists() && snap.data().dailyLimit ? Number(snap.data().dailyLimit) : 3;
+    }
+
+    async function compressImage(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // تحميل المنشورات
+    async function loadPosts() {
+      const listEl = document.getElementById("postsList");
+      const specFilter = document.getElementById("filterSpec").value;
+      listEl.innerHTML = "جاري تحميل البصمات...";
+
+      try {
+        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+
+        const filtered = specFilter === "ALL"
+          ? items
+          : items.filter((p) => p.spec === specFilter);
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="card">لا توجد بصمات منشورة في هذا التخصص حالياً.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((p) => `
+          <article class="post-item">
+            <div class="post-meta">
+              <span class="badge">${p.spec || "هندسة عامة / أخرى"}</span>
+              <span>رمز الطالب: ${p.authorCode || "مجهول"} • ${p.dayKey || ""}</span>
+            </div>
+            <div class="post-text">${(p.content || "").replace(/</g, "&lt;")}</div>
+            ${p.imageData ? `<img class="post-img" src="${p.imageData}" alt="مرفق بصمة" />` : ""}
+          </article>
+        `).join("");
+      } catch (err) {
+        listEl.innerHTML = `<div class="card">تعذر تحميل البصمات: ${err.message}</div>`;
+      }
+    }
+
+    document.getElementById("filterSpec").addEventListener("change", loadPosts);
+
+    // نشر بصمة جديدة
+    document.getElementById("submitPostBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("postStatus");
+      const spec = document.getElementById("postSpec").value;
+      const codeInput = document.getElementById("postAuthorCode").value.trim() || document.getElementById("studentCodeInput").value.trim();
+      const content = document.getElementById("postContent").value.trim();
+      const fileInput = document.getElementById("postImage");
+
+      if (!codeInput) return showStatus(statusEl, "يرجى إدخال رمز الطالب المعتمد.", "err");
+      if (!content) return showStatus(statusEl, "يرجى كتابة محتوى البصمة.", "err");
+
+      try {
+        const studentSnap = await getDoc(doc(db, "students", codeInput));
+        if (!studentSnap.exists()) {
+          return showStatus(statusEl, "رمز الطالب غير معتمد. اطلب التوثيق من تبويب توثيق طالب.", "err");
+        }
+        if (studentSnap.data().banned) {
+          return showStatus(statusEl, "هذا الرمز محظور مؤقتاً من النشر.", "err");
+        }
+
+        const limit = await getDailyLimit();
+        const day = todayKey();
+        const usageRef = doc(db, "dailyUsage", `${codeInput}_${day}`);
+        const usageSnap = await getDoc(usageRef);
+        const currentCount = usageSnap.exists() ? Number(usageSnap.data().count || 0) : 0;
+
+        if (currentCount >= limit) {
+          return showStatus(statusEl, `لقد بلغت الحد اليومي المسموح (${limit} منشورات).`, "err");
+        }
+
+        let imageData = "";
+        if (fileInput.files && fileInput.files[0]) {
+          imageData = await compressImage(fileInput.files[0]);
+        }
+
+        await addDoc(collection(db, "posts"), {
+          spec,
+          authorCode: codeInput,
+          content,
+          imageData,
+          dayKey: day,
+          createdAt: serverTimestamp()
+        });
+
+        await setDoc(usageRef, { code: codeInput, dayKey: day, count: currentCount + 1 }, { merge: true });
+        document.getElementById("postContent").value = "";
+        fileInput.value = "";
+        showStatus(statusEl, "تم نشر بصمتك بنجاح.", "ok");
+      } catch (err) {
+        showStatus(statusEl, `حدث خطأ أثناء النشر: ${err.message}`, "err");
+      }
+    });
+
+    // إرسال طلب توثيق طالب
+    document.getElementById("submitVerifyBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("verifyStatus");
+      const name = document.getElementById("reqName").value.trim();
+      const uni = document.getElementById("reqUni").value.trim();
+      const spec = document.getElementById("reqSpec").value.trim();
+      const contact = document.getElementById("reqContact").value.trim();
+
+      if (!name || !uni || !spec) {
+        return showStatus(statusEl, "يرجى إكمال الاسم/الكنية والجامعة والتخصص.", "err");
+      }
+
+      try {
+        await addDoc(collection(db, "verificationRequests"), {
+          name,
+          uni,
+          spec,
+          contact,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("reqName").value = "";
+        document.getElementById("reqUni").value = "";
+        document.getElementById("reqContact").value = "";
+        showStatus(statusEl, "تم إرسال طلب التوثيق بنجاح. سيتم مراجعته من الإدارة.", "ok");
+      } catch (err) {
+        showStatus(statusEl, `تعذر إرسال الطلب: ${err.message}`, "err");
+      }
+    });
+
+    // دخول لوحة الإدارة
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+      const authStatus = document.getElementById("adminAuthStatus");
+      const entered = document.getElementById("adminCodeInput").value.trim();
+
+      if (entered !== ADMIN_CODE) {
+        return showStatus(authStatus, "رمز الإدارة غير صحيح.", "err");
+      }
+
+      showStatus(authStatus, "تم الدخول إلى لوحة الإدارة بنجاح.", "ok");
+      document.getElementById("adminDashboard").style.display = "block";
+      document.getElementById("dailyLimitInput").value = await getDailyLimit();
+      loadAdminData();
+    });
+
+    // حفظ الحد اليومي
+    document.getElementById("saveLimitBtn").addEventListener("click", async () => {
+      const limitStatus = document.getElementById("limitStatus");
+      const val = Number(document.getElementById("dailyLimitInput").value);
+      if (!val || val < 1 || val > 50) {
+        return showStatus(limitStatus, "أدخل رقماً صحيحاً بين 1 و 50.", "err");
+      }
+      try {
+        await setDoc(doc(db, "settings", "config"), { dailyLimit: val }, { merge: true });
+        showStatus(limitStatus, "تم حفظ الحد اليومي بنجاح.", "ok");
+      } catch (err) {
+        showStatus(limitStatus, `تعذر الحفظ: ${err.message}`, "err");
+      }
+    });
+
+    async function loadAdminData() {
+      const reqEl = document.getElementById("requestsList");
+      const stuEl = document.getElementById("studentsList");
+      reqEl.innerHTML = "جاري التحميل...";
+      stuEl.innerHTML = "جاري التحميل...";
+
+      const reqSnap = await getDocs(collection(db, "verificationRequests"));
+      const pending = [];
+      reqSnap.forEach((d) => {
+        const data = d.data();
+        if (data.status === "pending") pending.push({ id: d.id, ...data });
+      });
+
+      if (!pending.length) {
+        reqEl.innerHTML = "<p style='color: var(--muted);'>لا توجد طلبات معلقة حالياً.</p>";
+      } else {
+        reqEl.innerHTML = pending.map((r) => `
+          <div class="req-row">
+            <div>
+              <strong>${r.name}</strong> — <span style="color: var(--accent);">${r.spec}</span><br/>
+              <small style="color: var(--muted);">${r.uni} ${r.contact ? "• " + r.contact : ""}</small>
+            </div>
+            <div class="actions-row">
+              <button class="btn green" onclick="window.approveStudent('${r.id}', '${encodeURIComponent(r.name)}', '${encodeURIComponent(r.spec)}')">اعتماد ومنح رمز</button>
+              <button class="btn danger" onclick="window.rejectRequest('${r.id}')">رفض</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const stuSnap = await getDocs(collection(db, "students"));
+      const students = [];
+      stuSnap.forEach((d) => students.push({ code: d.id, ...d.data() }));
+
+      if (!students.length) {
+        stuEl.innerHTML = "<p style='color: var(--muted);'>لا يوجد طلاب معتمدون بعد.</p>";
+      } else {
+        stuEl.innerHTML = students.map((s) => `
+          <div class="req-row">
+            <div>
+              <strong>الرمز: ${s.code}</strong> — ${s.name || ""}<br/>
+              <small style="color: var(--muted);">${s.spec || ""} • الحالة: ${s.banned ? "محظور" : "نشط"}</small>
+            </div>
+            <div class="actions-row">
+              <button class="btn ${s.banned ? "green" : "warn"}" onclick="window.toggleBan('${s.code}', ${!s.banned})">
+                ${s.banned ? "فك الحظر" : "حظر"}
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    window.approveStudent = async (reqId, encodedName, encodedSpec) => {
+      const code = "ENG-" + Math.floor(1000 + Math.random() * 9000);
+      await setDoc(doc(db, "students", code), {
+        name: decodeURIComponent(encodedName),
+        spec: decodeURIComponent(encodedSpec),
+        banned: false,
+        approvedAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, "verificationRequests", reqId), { status: "approved", assignedCode: code });
+      alert(`تم اعتماد الطالب ومنحه الرمز: ${code}`);
+      loadAdminData();
+    };
+
+    window.rejectRequest = async (reqId) => {
+      await deleteDoc(doc(db, "verificationRequests", reqId));
+      loadAdminData();
+    };
+
+    window.toggleBan = async (code, banState) => {
+      await updateDoc(doc(db, "students", code), { banned: banState });
+      loadAdminData();
+    };
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    loadPosts();
+  </script>
+</body>
+</html>
